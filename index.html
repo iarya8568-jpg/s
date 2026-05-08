@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter for You 💕</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg-color: #fce4ec;
+            --env-color: #ff758f;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Realistic Envelope Styling --- */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            margin-top: 100px;
+            margin-bottom: 250px;
+            transition: transform 0.3s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--env-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* The Front Flap */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 130px solid #ff4d6d;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s 0.3s ease-in-out;
+        }
+
+        /* Side Flaps */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid #ff8fa3;
+            border-left: 150px solid #ffb3c1;
+            border-right: 150px solid #ffb3c1;
+            border-radius: 10px;
+        }
+
+        /* The Letter inside */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease-in-out, height 0.6s 0.5s;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: 'Special Elite', cursive;
+            /* Typewriter Font */
+            color: #444;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        /* Animation when opened */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px);
+            height: 350px;
+            /* Letter expands when pulled out */
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Typewriter Effect Styling */
+        #typewriter {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .click-me {
+            text-align: center;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Hearts */
+        .heart {
+            position: fixed;
+            color: red;
+            animation: float 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="font-family: 'Dancing Script', cursive; color: #c9184a; font-size: 3rem; margin-top: 50px;">A Gift for
+        You...</h1>
+
+    <div class="envelope-wrapper" id="envWrapper" onclick="openLetter()">
+        <div class="click-me">Click to Open ✨</div>
+        <div class="envelope">
+            <div class="letter">
+                <div id="typewriter"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Typewriter Logic
+        const message = "sorry butkii ek code design kr rhe the usme thora kaam or bacha hai filhaal hmko nind lg rha hai to hum sone ja rhe hai sone saam me baat krenge bye bye love you😘😘💖";
+        let i = 0;
+        let isStarted = false;
+
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typewriter").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50); // Typing speed
+            }
+        }
+
+        // 2. Open Letter Animation
+        function openLetter() {
+            const wrapper = document.getElementById('envWrapper');
+            if (!wrapper.classList.contains('open')) {
+                wrapper.classList.add('open');
+                // Start typewriter after letter pulls out
+                setTimeout(() => {
+                    if (!isStarted) {
+                        typeWriter();
+                        isStarted = true;
+                    }
+                }, 1200);
+            }
+        }
+
+        // 3. Simple Floating Hearts
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+
+</html>
